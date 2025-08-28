@@ -1,0 +1,33 @@
+﻿@model CatalogoLibros.Models.Libro
+
+@{
+    ViewData["Title"] = "Detalles del Libro";
+}
+
+<h2>Detalles del Libro</h2>
+
+<dl class="row">
+    <dt class="col-sm-2">ISBN</dt>
+    <dd class="col-sm-10">@Model.ISBN</dd>
+
+    <dt class="col-sm-2">Título</dt>
+    <dd class="col-sm-10">@Model.Titulo</dd>
+
+    <dt class="col-sm-2">Autor</dt>
+    <dd class="col-sm-10">@Model.Autor</dd>
+
+    <dt class="col-sm-2">Fecha Publicación</dt>
+    <dd class="col-sm-10">
+        @if (Model.FechaPublicacion != default)
+        {
+            @Model.FechaPublicacion.ToString("dd/MM/yyyy")
+        }
+        else
+        {
+            <span>No registrada</span>
+        }
+    </dd>
+</dl>
+
+<a asp-action="Edit" asp-route-id="@Model.ISBN" class="btn btn-warning">Editar</a>
+<a asp-action="Index" class="btn btn-secondary">Volver</a>
